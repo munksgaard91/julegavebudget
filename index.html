@@ -32,7 +32,7 @@ main{padding-block:clamp(20px,4vw,40px) 48px}
 @media(max-width:600px){main.band{padding-inline:8px}.row{padding:.35em .4em;gap:.2em}}
 .wrap{container-type:inline-size;max-width:1000px;margin:0 auto}
 .card{font-size:min(14px,2.85cqi);background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 5.8em 5.2em 11em 1.6em;gap:.3em;align-items:center;padding:.4em .9em;border-top:1px solid var(--line);text-align:center}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 6.8em 5.2em 11em 1.6em;gap:.3em;align-items:center;padding:.4em .9em;border-top:1px solid var(--line);text-align:center}
 .row:hover{background:var(--tint)}
 .head span{font-size:.85em;font-weight:600}
 .head{color:var(--mute);border-top:0;padding-block:.85em;background:var(--tint)}
@@ -85,7 +85,7 @@ footer{background:var(--fir);color:#f1ece4;padding-block:clamp(28px,5vw,52px)}
 .lab{text-wrap:balance}
 @media(max-width:600px){
 .card{font-size:14px}
-.row:not(.head){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 4.6em 1.4em;grid-template-areas:"navn gave pris del" "kob st st del";gap:.1em .3em;padding:.3em .4em}
+.row:not(.head){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 6.3em 1.4em;grid-template-areas:"navn gave pris del" "kob st st del";gap:.1em .3em;padding:.3em .4em}
 .row input,.row select{height:1.85em;line-height:1.85em}
 .row [data-f=navn]{grid-area:navn}.row [data-f=gave]{grid-area:gave}.row [data-f=pris]{grid-area:pris}
 .row .kob{grid-area:kob}.row .st{grid-area:st;font-size:.85em;height:2.15em;line-height:2.15em}.row .del{grid-area:del}
@@ -152,6 +152,7 @@ const list=$('list'),state=$('state');
 const kr=n=>Math.round(n).toLocaleString('da-DK')+' kr.';
 const num=s=>{let t=String(s).replace(/\s|kr\.?/gi,'');if(/^\d+\.\d{1,2}$/.test(t))t=t.replace('.',',');const v=parseFloat(t.replace(/\./g,'').replace(',','.'));return isFinite(v)?v:0};
 const fmt=n=>n?n.toLocaleString('da-DK',{maximumFractionDigits:2}):'';
+const fmtKr=n=>n?fmt(n)+' kr.':'';
 let items=new Map(),pending=false,lastDel=null,toastT=0;
 
 
@@ -161,7 +162,7 @@ const kopts='<option value="">Købt af</option>'+PEOPLE.map(n=>`<option>${n}</op
 function makeRow(id){
   const r=document.createElement('div');r.className='row';r.dataset.id=id;
   fields.forEach(([f,l])=>{const i=document.createElement('input');i.dataset.f=f;i.setAttribute('aria-label',l);i.placeholder=l;
-    if(f==='pris'){i.className='pris';i.inputMode='decimal';i.addEventListener('focus',()=>{const p=items.get(id)?.pris;i.value=p?String(p).replace('.',','):'';i.select()});i.addEventListener('blur',()=>{i.value=fmt(items.get(id)?.pris)})}
+    if(f==='pris'){i.className='pris';i.inputMode='decimal';i.addEventListener('focus',()=>{const p=items.get(id)?.pris;i.value=p?String(p).replace('.',','):'';i.select()});i.addEventListener('blur',()=>{i.value=fmtKr(items.get(id)?.pris)})}
     i.addEventListener('change',()=>save(id,f,i.value));r.append(i)});
   const k=document.createElement('select');k.className='kob';k.innerHTML=kopts;k.setAttribute('aria-label','Købt af');
   k.addEventListener('change',()=>{k.toggleAttribute('data-e',!k.value);save(id,'kob',k.value)});r.append(k);
@@ -173,7 +174,7 @@ function makeRow(id){
 }
 function fill(r,it){
   r.querySelectorAll('input').forEach(i=>{if(i===document.activeElement)return;const f=i.dataset.f;
-    const v=f==='pris'?fmt(it.pris):(it[f]||'');if(i.value!==v)i.value=v});
+    const v=f==='pris'?fmtKr(it.pris):(it[f]||'');if(i.value!==v)i.value=v});
   const k=r.querySelector('.kob');if(k!==document.activeElement){k.value=PEOPLE.includes(it.kob)?it.kob:'';k.toggleAttribute('data-e',!k.value)}
   const s=r.querySelector('.st');if(s!==document.activeElement){s.value=st(it.status);s.dataset.s=s.value}
   r.classList.toggle('done',it.status==='faerdig');
