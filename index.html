@@ -81,6 +81,22 @@ footer{background:var(--fir);color:#f1ece4;padding-block:clamp(28px,5vw,52px)}
 .sec.sm .big{font-size:min(30px,8cqi)}
 .big.g{color:var(--gold)}
 @media(max-width:760px){.sec.sm{grid-template-columns:minmax(0,1fr)}.sec.sm .big{font-size:min(24px,14cqi)}.lab{font-size:11px;margin-top:2px}.sec h2{font-size:18px}}
+#s-f{align-items:start}
+.lab{text-wrap:balance}
+@media(max-width:600px){
+.card{font-size:16px}
+.row:not(.head){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 4.6em 1.4em;grid-template-areas:"navn gave pris del" "kob st st del";gap:.25em .3em;padding:.55em .5em}
+.row [data-f=navn]{grid-area:navn}.row [data-f=gave]{grid-area:gave}.row [data-f=pris]{grid-area:pris}
+.row .kob{grid-area:kob}.row .st{grid-area:st;font-size:.85em;height:2.45em}.row .del{grid-area:del}
+.row input,.row select.kob{text-align:left}.row input.pris{text-align:right}
+.head{display:flex;justify-content:space-between;align-items:center;padding:.6em .9em .6em 1em}
+.head span{display:none}.head::before{content:"Gaver";font-size:.85em;font-weight:600}
+.head .plus{margin:0}
+.row input,.row select.kob{padding-inline:.35em}.row select.kob{text-align-last:left}
+#s-f{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;padding-inline:0}
+#s-f>div:first-child{grid-column:1/-1}
+#s-f .big{font-size:30px}#s-f>div:first-child .big{font-size:44px}#s-f .lab{font-size:12px}
+}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .toast[hidden]{display:none}
 .toast button{border:0;background:var(--gold);color:#1d1916;border-radius:5px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:36px}
