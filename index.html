@@ -86,11 +86,11 @@ footer{background:var(--fir);color:#f1ece4;padding-block:clamp(28px,5vw,52px)}
 .lab{text-wrap:balance}
 @media(max-width:600px){
 .card{font-size:14px}
-.row:not(.head){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 6.3em 1.4em;grid-template-areas:"navn gave pris del" "kob st st del";gap:.1em .3em;padding:.3em .4em}
+.row:not(.head){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 6.3em 1.4em;grid-template-areas:"navn gave pris del" "st st kob del";gap:.1em .3em;padding:.3em .4em}
 .row input,.row select{height:1.85em;line-height:1.85em}
 .row [data-f=navn]{grid-area:navn}.row [data-f=gave]{grid-area:gave}.row [data-f=pris]{grid-area:pris}
 .row .kob{grid-area:kob}.row .st{grid-area:st;font-size:.85em;height:2.15em;line-height:2.15em}.row .del{grid-area:del}
-.row input,.row select.kob{text-align:left}.row input.pris{text-align:right}
+.row input,.row select.kob{text-align:left}.row input.pris{text-align:right}.row select.kob{text-align-last:right!important}
 .head{display:flex;justify-content:space-between;align-items:center;padding:.4em .7em .4em .8em}
 .head span{display:none}.head::before{content:"Gaver";font-size:.85em;font-weight:600}
 .head .plus{margin:0}
